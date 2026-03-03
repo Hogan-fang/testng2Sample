@@ -1,0 +1,60 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd" >
+<suite name="SameClassInSameClassesWithDifferentParams" verbose="1" parallel="tests" thread-count="6">
+  <test name="Duplicate-class-under-same-classes" preserve-order="true">
+    <classes>
+      <class name="sample.ParamPrintTest">
+        <parameter name="env" value="dev"/>
+        <parameter name="user" value="alice"/>
+        <parameter name="timeout" value="1000"/>
+      </class>
+      <class name="sample.ParamPrintTest">
+        <parameter name="env" value="prod"/>
+        <parameter name="user" value="bob"/>
+        <parameter name="timeout" value="3000"/>
+      </class>
+      <class name="sample.DataProviderUppercaseTest">
+        <parameter name="providerInput" value="hello-from-parameter"/>
+      </class>
+      <class name="sample.DataProviderUppercaseTest">
+        <parameter name="providerInput" value="hello-from-parameter-second"/>
+      </class>
+    </classes>
+  </test>
+
+  <test name="Parallel-classes-scenario" parallel="classes" thread-count="4" preserve-order="true">
+    <classes>
+      <class name="sample.ParamPrintTest">
+        <parameter name="env" value="qa"/>
+        <parameter name="user" value="carol"/>
+        <parameter name="timeout" value="1500"/>
+      </class>
+      <class name="sample.ParamPrintTest">
+        <parameter name="env" value="stage"/>
+        <parameter name="user" value="dave"/>
+        <parameter name="timeout" value="2500"/>
+      </class>
+      <class name="sample.DataProviderUppercaseTest">
+        <parameter name="providerInput" value="parallel-alpha"/>
+      </class>
+      <class name="sample.DataProviderUppercaseTest">
+        <parameter name="providerInput" value="parallel-beta"/>
+      </class>
+    </classes>
+  </test>
+
+  <test name="Another-test-scope" preserve-order="true">
+    <classes>
+      <class name="sample.ParamPrintTest">
+        <parameter name="env" value="perf"/>
+        <parameter name="user" value="erin"/>
+        <parameter name="timeout" value="5000"/>
+      </class>
+      <class name="sample.DataProviderUppercaseTest">
+        <parameter name="providerInput" value="third-test-one"/>
+      </class>
+      <class name="sample.DataProviderUppercaseTest">
+        <parameter name="providerInput" value="third-test-two"/>
+      </class>
+    </classes>
+  </test>
+</suite>

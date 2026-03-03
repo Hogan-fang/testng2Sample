@@ -1,0 +1,15 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd" >
+<suite name="LifecycleCrossMixNegativeSuite" verbose="1">
+  <test name="Scoped-parameters-exist-but-unexpected-values-should-fail" preserve-order="true">
+    <classes>
+      <class name="sample.LifecycleCrossMixNegativeProbeTest">
+        <parameter name="providerInput" value="WRONG-FIRST"/>
+        <parameter name="expectedInput" value="WRONG-SECOND"/>
+      </class>
+      <class name="sample.LifecycleCrossMixNegativeProbeTest">
+        <parameter name="providerInput" value="WRONG-SECOND"/>
+        <parameter name="expectedInput" value="WRONG-FIRST"/>
+      </class>
+    </classes>
+  </test>
+</suite>
